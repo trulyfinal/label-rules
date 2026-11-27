@@ -1,0 +1,72 @@
+{
+  "name": "label-rules",
+  "version": "0.1.0",
+  "description": "US packaged-food and beverage label rules as code: Nutrition Facts rounding and % Daily Value (21 CFR 101.9), allergen statements (21 U.S.C. 343(w)), and the alcohol health warning (27 CFR part 16). Typed, tested, zero dependencies.",
+  "keywords": [
+    "nutrition-facts",
+    "fda",
+    "food-labeling",
+    "allergens",
+    "falcpa",
+    "ttb",
+    "government-warning",
+    "21-cfr-101.9",
+    "daily-value",
+    "label",
+    "compliance",
+    "preflight"
+  ],
+  "license": "MIT",
+  "author": "Agentic Flow LLC",
+  "repository": "github:trulyfinal/label-rules",
+  "homepage": "https://github.com/trulyfinal/label-rules#readme",
+  "bugs": "https://github.com/trulyfinal/label-rules/issues",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./nutrition": {
+      "types": "./dist/nutrition/index.d.ts",
+      "default": "./dist/nutrition/index.js"
+    },
+    "./allergens": {
+      "types": "./dist/allergens/index.d.ts",
+      "default": "./dist/allergens/index.js"
+    },
+    "./alcohol": {
+      "types": "./dist/alcohol/index.d.ts",
+      "default": "./dist/alcohol/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && vitest run",
+    "prepack": "npm run build",
+    "changeset": "changeset"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
