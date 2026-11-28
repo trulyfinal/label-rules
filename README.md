@@ -1,6 +1,31 @@
-# label-rules
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/trulyfinal/label-rules/main/docs/assets/banner-dark.png">
+    <img alt="label-rules: US food and drink label rules as code, every result cited to its regulation" src="https://raw.githubusercontent.com/trulyfinal/label-rules/main/docs/assets/banner-light.png" width="760">
+  </picture>
+</p>
 
-US packaged-food and beverage label rules as small, typed, dependency-free functions, each one carrying the citation it comes from.
+<p align="center">
+  <a href="#nutrition-facts-21-cfr-1019"><b>Nutrition Facts</b></a>
+  &nbsp;·&nbsp;
+  <a href="#allergen-statement-21-usc-343w">Allergens</a>
+  &nbsp;·&nbsp;
+  <a href="#alcohol-health-warning-27-cfr-part-16">Alcohol warning</a>
+  &nbsp;·&nbsp;
+  <a href="#coverage">Coverage</a>
+  &nbsp;·&nbsp;
+  <a href="docs/rules.md">Every rule</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/trulyfinal/label-rules/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/trulyfinal/label-rules/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.npmjs.com/package/label-rules"><img alt="npm" src="https://img.shields.io/npm/v/label-rules?color=16181f&label=npm"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-16181f"></a>
+</p>
+
+<br>
+
+label-rules turns the rules for US packaged-food and drink labels into small, typed functions with no dependencies. Every value it prints and every problem it flags carries the regulation paragraph it comes from and a link to the text, and says whether that source is a statute, a regulation or FDA guidance.
 
 Used in [TrulyFinal](https://trulyfinal.com).
 
@@ -8,8 +33,13 @@ Used in [TrulyFinal](https://trulyfinal.com).
 npm install label-rules
 ```
 
-ESM only, Node 20 or later, zero runtime dependencies. Import one module on its own:
-`label-rules/nutrition`, `label-rules/allergens`, `label-rules/alcohol`.
+| module | what it does | source |
+|---|---|---|
+| `label-rules/nutrition` | rounds every nutrient for the Nutrition Facts panel, works out % Daily Value, checks a panel you already have | 21 CFR 101.9 |
+| `label-rules/allergens` | finds the nine major allergens in an ingredient list and checks the "Contains" statement | 21 U.S.C. 343(w), FASTER Act, FDA Q&A |
+| `label-rules/alcohol` | compares the government health warning word for word and checks its type size | 27 CFR part 16 |
+
+ESM, Node 20 or later, zero runtime dependencies, tree-shakeable. Tested just below, at and just above every threshold.
 
 ## Nutrition Facts (21 CFR 101.9)
 
